@@ -1,0 +1,54 @@
+# pyproject.toml
+[tool.poetry]
+name = "genie-tooling-agents"
+version = "0.1.0"
+description = "First-party, opinionated agent implementations for the Genie Tooling framework."
+authors = ["Kal Aeolian"]
+license = "MIT"
+readme = "README.md"
+# This is correct. It packages the `src/genie_tooling` directory into the `genie_tooling` namespace.
+packages = [{include = "genie_tooling", from = "src"}]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<4.0"
+# Core framework dependency
+genie-tooling = {path = "../genie-tooling", develop = true}
+
+# Agent-specific dependencies
+sympy = "^1.14.0"
+arxiv = "^2.2.0"
+pypdf = "^4.3.1"
+rank-bm25 = "^0.2.2" # Now required, not optional
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.2.2"
+pytest-asyncio = "^0.23.8"
+ruff = "^0.4.10"
+black = "^24.10.0"
+pre-commit = "^3.8.0"
+pytest-mock = "^3.14.1"
+pytest-cov = "^5.0.0"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+# These paths are what the core framework uses to find the plugins after installation.
+# They MUST reflect the final installed path within the `genie_tooling` namespace.
+[tool.poetry.plugins."genie_tooling.plugins"]
+"deep_research_agent_v1" = "genie_tooling.command_processors.deep_research_processor:DeepResearchProcessorPlugin"
+
+# Tools used by the agents
+"symbolic_math_tool" = "genie_tooling.tools.impl.symbolic_math_tool:SymbolicMathTool"
+"arxiv_search_tool" = "genie_tooling.tools.impl.arxiv_search_tool:ArxivSearchTool"
+"intelligent_search_aggregator_v1" = "genie_tooling.tools.impl.intelligent_search_aggregator_tool:IntelligentSearchAggregatorTool"
+"pdf_text_extractor_tool_v1" = "genie_tooling.tools.impl.pdf_text_extractor_tool:PDFTextExtractorTool"
+"content_retriever_tool_v1" = "genie_tooling.tools.impl.content_retriever_tool:ContentRetrieverTool"
+"web_page_scraper_tool_v1" = "genie_tooling.tools.impl.web_page_scraper_tool:WebPageScraperTool"
+"custom_text_parameter_extractor" = "genie_tooling.tools.impl.custom_text_parameter_extractor:custom_text_parameter_extractor"
+"community_google_search" = "genie_tooling.tools.impl.community_google_search_tool:community_google_search"
